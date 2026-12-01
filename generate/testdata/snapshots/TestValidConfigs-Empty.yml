@@ -5,6 +5,7 @@
   Package: (string) (len=11) "validConfig",
   ExportOperations: (string) "",
   ContextType: (string) (len=15) "context.Context",
+  IncludeQueryInGodoc: (bool) false,
   ClientGetter: (string) "",
   Bindings: (map[string]*generate.TypeBinding) <nil>,
   PackageBindings: ([]*generate.PackageBinding) <nil>,

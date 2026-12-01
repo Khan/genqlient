@@ -284,6 +284,12 @@ func (g *generator) addOperation(op *ast.OperationDefinition) error {
 	if op.Operation == ast.Subscription {
 		docComment += "\n// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]"
 	}
+	if g.Config.IncludeQueryInGodoc {
+		docComment += "\n//\n// Query:"
+		for _, line := range strings.Split(strings.TrimSpace(builder.String()), "\n") {
+			docComment += "\n//\t" + line
+		}
+	}
 
 	// If the filename is a pseudo-filename filename.go:startline, just
 	// put the filename in the export; we don't figure out the line offset
