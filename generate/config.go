@@ -31,6 +31,7 @@ type Config struct {
 	Package             string                  `yaml:"package"`
 	ExportOperations    string                  `yaml:"export_operations"`
 	ContextType         string                  `yaml:"context_type"`
+	IncludeQueryInGodoc bool                    `yaml:"include_query_in_godoc"`
 	ClientGetter        string                  `yaml:"client_getter"`
 	Bindings            map[string]*TypeBinding `yaml:"bindings"`
 	PackageBindings     []*PackageBinding       `yaml:"package_bindings"`
