@@ -78,11 +78,12 @@ const (
 	CasingDefault       CasingAlgorithm = "default"
 	CasingRaw           CasingAlgorithm = "raw"
 	CasingAutoCamelCase CasingAlgorithm = "auto_camel_case"
+	CasingGoInitialisms CasingAlgorithm = "go_initialisms"
 )
 
 func (algo CasingAlgorithm) validate() error {
 	switch algo {
-	case CasingDefault, CasingRaw, CasingAutoCamelCase:
+	case CasingDefault, CasingRaw, CasingAutoCamelCase, CasingGoInitialisms:
 		return nil
 	default:
 		return errorf(nil, "unknown casing algorithm: %s", algo)

@@ -78,6 +78,8 @@ func ApplyCasing(s string, algo CasingAlgorithm, forceUpperFirst bool) string {
 	switch algo {
 	case CasingAutoCamelCase:
 		result = snakeToCamel(s)
+	case CasingGoInitialisms:
+		result = applyGoInitialisms(s)
 	case CasingRaw:
 		result = s
 	case CasingDefault:
@@ -93,6 +95,62 @@ func ApplyCasing(s string, algo CasingAlgorithm, forceUpperFirst bool) string {
 	}
 
 	return result
+}
+
+var commonInitialisms = map[string]bool{
+	"API":   true,
+	"ASCII": true,
+	"CPU":   true,
+	"CSS":   true,
+	"EOF":   true,
+	"GID":   true,
+	"HTML":  true,
+	"HTTP":  true,
+	"HTTPS": true,
+	"ID":    true,
+	"IP":    true,
+	"JSON":  true,
+	"JWT":   true,
+	"PID":   true,
+	"RAM":   true,
+	"RPC":   true,
+	"SQL":   true,
+	"SSH":   true,
+	"TCP":   true,
+	"TLS":   true,
+	"TTL":   true,
+	"UDP":   true,
+	"UID":   true,
+	"URI":   true,
+	"URL":   true,
+	"UTF8":  true,
+	"UUID":  true,
+	"XML":   true,
+}
+
+func applyGoInitialisms(s string) string {
+	camel := snakeToCamel(s)
+	if camel == "" {
+		return ""
+	}
+	var words []string
+	start := 0
+	runes := []rune(camel)
+	for i := 1; i < len(runes); i++ {
+		if unicode.IsUpper(runes[i]) && !unicode.IsUpper(runes[i-1]) {
+			words = append(words, string(runes[start:i]))
+			start = i
+		}
+	}
+	words = append(words, string(runes[start:]))
+
+	for i, w := range words {
+		upper := strings.ToUpper(w)
+		if commonInitialisms[upper] {
+			words[i] = upper
+		}
+	}
+	return strings.Join(words, "")
 }
 
 // https://go.dev/ref/spec#Keywords
